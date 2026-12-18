@@ -1,0 +1,240 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Set up {name}",
+        "description": "Found Renpho scale {name}.\n\nWhich unit does the scale display?",
+        "data": {
+          "scale_display_unit": "Display unit"
+        }
+      },
+      "user": {
+        "title": "Pick a Renpho scale",
+        "description": "Choose a discovered scale and the display unit it should show.",
+        "data": {
+          "address": "Scale",
+          "scale_display_unit": "Display unit"
+        }
+      },
+      "choose_protocol": {
+        "title": "Choose scale protocol",
+        "description": "This device ({name}) wasn't recognized as a known Renpho scale, so its protocol couldn't be detected automatically. Pick the protocol to try — QN (connectable) works for most Renpho scales; choose Broadcast only for weight-broadcast-only models; 0x55aa is an experimental variant used by some LeFu-built Renpho scales (R-A012, R-A016, ES-26BB-B, ES-CS20M `ESCS20MB1`/`ESCS20MB2` and similar). If none of them works, please open an issue on GitHub with debug logs enabled so the device can be added to the library's classifier.",
+        "data": {
+          "protocol": "Scale protocol"
+        }
+      },
+      "add_first_user": {
+        "title": "Add the first user",
+        "description": "Configure the user this scale is primarily used by. You can add more users later from the integration's Configure menu.",
+        "data": {
+          "name": "User name",
+          "person_entity": "Person entity (optional)",
+          "mobile_notify_services": "Mobile devices for notifications",
+          "body_metrics_enabled": "Calculate body composition metrics"
+        },
+        "data_description": {
+          "person_entity": "Only used when this scale has multiple users, to skip this user when their linked person is away from home at weigh-in time. Requires the person to have a working device tracker (e.g. their phone via the Home Assistant companion app). Leave blank to match by weight only."
+        }
+      },
+      "add_first_user_body_metrics": {
+        "title": "Body composition info",
+        "description": "Used by the scale to compute body fat percentage and derived metrics.",
+        "data": {
+          "sex": "Sex",
+          "birthdate": "Birthdate",
+          "height": "Height",
+          "feet": "Height (feet)",
+          "inches": "Height (inches)",
+          "athlete": "Athlete mode",
+          "use_alternative_algorithm": "Use alternative body fat algorithm"
+        },
+        "data_description": {
+          "athlete": "Switches the scale to its athlete-tuned body fat calculation curve. Recommended for users who train regularly and have above-average muscle mass.",
+          "use_alternative_algorithm": "Try this if the body fat percentage doesn't match what you see in the Renpho app."
+        }
+      }
+    },
+    "abort": {
+      "no_devices_found": "No matching devices found.",
+      "already_configured": "This scale is already configured.",
+      "not_supported": "This device wasn't recognized as a supported scale. If it is one, you can still add it manually: Settings > Devices & Services > Add Integration > Renpho Fitness Scale BLE."
+    },
+    "error": {
+      "empty_user_name": "User name cannot be empty.",
+      "duplicate_person_entity": "Another user is already linked to this person entity.",
+      "person_entity_no_tracker": "This person has no device tracker, so location-based matching can't use it. Assign a device tracker in Settings → People first (typically their phone via the Home Assistant companion app), or leave this field blank.",
+      "user_id_generation_failed": "Could not generate a unique user ID. Try a different name.",
+      "invalid_user_name": "Invalid user name."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Renpho Scale options",
+        "description": "Manage users and scale settings.",
+        "menu_options": {
+          "add_user": "Add user",
+          "edit_user": "Edit user",
+          "remove_user": "Remove user",
+          "scale_settings": "Scale settings",
+          "advanced_settings": "Advanced settings"
+        }
+      },
+      "add_user": {
+        "title": "Add user",
+        "data": {
+          "name": "User name",
+          "person_entity": "Person entity (optional)",
+          "mobile_notify_services": "Mobile devices for notifications",
+          "body_metrics_enabled": "Calculate body composition metrics"
+        },
+        "data_description": {
+          "person_entity": "Only used when this scale has multiple users, to skip this user when their linked person is away from home at weigh-in time. Requires the person to have a working device tracker (e.g. their phone via the Home Assistant companion app). Leave blank to match by weight only."
+        }
+      },
+      "add_user_body_metrics": {
+        "title": "Body composition info",
+        "data": {
+          "sex": "Sex",
+          "birthdate": "Birthdate",
+          "height": "Height",
+          "feet": "Height (feet)",
+          "inches": "Height (inches)",
+          "athlete": "Athlete mode",
+          "use_alternative_algorithm": "Use alternative body fat algorithm"
+        },
+        "data_description": {
+          "athlete": "Switches the scale to its athlete-tuned body fat calculation curve. Recommended for users who train regularly and have above-average muscle mass.",
+          "use_alternative_algorithm": "Try this if the body fat percentage doesn't match what you see in the Renpho app."
+        }
+      },
+      "edit_user": {
+        "title": "Edit user",
+        "data": {
+          "user_id": "User"
+        }
+      },
+      "edit_user_details": {
+        "title": "Edit user details",
+        "data": {
+          "name": "User name",
+          "person_entity": "Person entity (optional)",
+          "mobile_notify_services": "Mobile devices for notifications",
+          "body_metrics_enabled": "Calculate body composition metrics"
+        },
+        "data_description": {
+          "person_entity": "Only used when this scale has multiple users, to skip this user when their linked person is away from home at weigh-in time. Requires the person to have a working device tracker (e.g. their phone via the Home Assistant companion app). Leave blank to match by weight only."
+        }
+      },
+      "edit_user_body_metrics": {
+        "title": "Edit body composition info",
+        "data": {
+          "sex": "Sex",
+          "birthdate": "Birthdate",
+          "height": "Height",
+          "feet": "Height (feet)",
+          "inches": "Height (inches)",
+          "athlete": "Athlete mode",
+          "use_alternative_algorithm": "Use alternative body fat algorithm"
+        }
+      },
+      "remove_user": {
+        "title": "Remove user",
+        "data": {
+          "user_id": "User"
+        }
+      },
+      "scale_settings": {
+        "title": "Scale settings",
+        "data": {
+          "scale_display_unit": "Display unit"
+        }
+      },
+      "advanced_settings": {
+        "title": "Advanced settings",
+        "data": {
+          "keep_history_forever": "Keep history forever",
+          "enable_library_logging": "Enable verbose library logging"
+        },
+        "data_description": {
+          "keep_history_forever": "Never delete weight measurements automatically. While enabled, the automatic cleanup limits below are ignored."
+        },
+        "sections": {
+          "cleanup_limits": {
+            "name": "Automatic cleanup limits",
+            "description": "Only apply while 'Keep history forever' is disabled.",
+            "data": {
+              "history_retention_days": "Weight history retention (days)",
+              "max_history_size": "Maximum stored measurements per user"
+            },
+            "data_description": {
+              "history_retention_days": "How many days of measurements to keep. Range: 1-365 days.",
+              "max_history_size": "Maximum measurements stored per user. Range: 10-1000."
+            }
+          }
+        }
+      }
+    },
+    "abort": {
+      "cannot_remove_last_user": "Cannot remove the last user — at least one user must remain.",
+      "user_id_generation_failed": "Could not generate a unique user ID. Try a different name.",
+      "invalid_user_name": "Invalid user name."
+    },
+    "error": {
+      "empty_user_name": "User name cannot be empty.",
+      "duplicate_person_entity": "Another user is already linked to this person entity.",
+      "person_entity_no_tracker": "This person has no device tracker, so location-based matching can't use it. Assign a device tracker in Settings → People first (typically their phone via the Home Assistant companion app), or leave this field blank."
+    }
+  },
+  "selector": {
+    "sex": {
+      "options": {
+        "male": "Male",
+        "female": "Female"
+      }
+    }
+  },
+  "issues": {
+    "person_entity_missing": {
+      "title": "{user_name}: linked person entity no longer exists",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Clear the broken person entity link?",
+            "description": "Person entity `{person_entity}` linked to **{user_name}** no longer exists. Auto-assignment still works — the location filter ignores broken links and falls back to weight-only matching — but the configured location signal isn't doing anything.\n\nThis will clear the link from the profile. You can link to a different person entity later from **Configure** if you want.",
+            "submit": "Clear"
+          }
+        }
+      }
+    },
+    "person_entity_unknown": {
+      "title": "{user_name}: linked person has no location",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Clear the person entity link?",
+            "description": "User **{user_name}** is linked to person entity `{person_entity}`, but that person has no working device trackers, so its state is `unknown`. Location-based matching only skips a user when their person is `not_home`, so with no tracker this link does nothing — auto-assignment is already using weight-only matching for this user.\n\nIf you don't use location-based matching (for example, everyone is usually home at weigh-in time), clearing this link is safe and removes this warning.\n\nPrefer to keep it? Assign a device tracker to `{person_entity}` in **Settings → People** instead (typically the user's phone via the Home Assistant companion app), and this warning will clear on its own.\n\nThis will clear the link from the profile.",
+            "submit": "Clear"
+          }
+        }
+      }
+    },
+    "mobile_service_missing": {
+      "title": "{user_name}: mobile notify service `{service}` not found",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove stale notification target?",
+            "description": "Home Assistant doesn't know about the notify service `{service}` that's configured for **{user_name}**. Actionable notifications sent to it are being silently dropped — usually because the companion app was removed from the phone or the device was renamed.\n\nThis will remove `{service}` from the profile. The integration will reload so the change takes effect immediately. You can re-add a notification target later from **Configure** if needed.",
+            "submit": "Remove"
+          }
+        }
+      }
+    },
+    "passive_scan_unavailable": {
+      "title": "Passive Bluetooth scanning is not available",
+      "description": "Your Bluetooth adapter can't do passive scanning (on Linux this usually means BlueZ experimental features are disabled). What this means depends on your setup:\n\n- **No ESPHome Bluetooth proxies:** the integration falls back to its own active scanner. This works fine on most systems, but on some it can occasionally race Home Assistant's shared scanner during startup (`org.bluez.Error.InProgress`) and fail to set up until things settle. The integration reduces this risk by waiting for Home Assistant to finish starting before its first active scan.\n- **With ESPHome Bluetooth proxies:** the hybrid scanner can't start its native (adapter) side and silently continues with proxies only — your native adapter isn't contributing any coverage.\n\nFor the native adapter to work reliably alongside Home Assistant's own scanning, enable BlueZ experimental features on the host: set `Experimental = true` in `/etc/bluetooth/main.conf` (requires BlueZ 5.56+ and kernel 5.10+), restart the bluetooth service, then restart Home Assistant. Home Assistant OS already has this enabled out of the box.\n\nThis is advisory — if your setup works fine, you can ignore this issue and it will stay ignored. It clears automatically once passive scanning becomes available."
+    }
+  }
+}
